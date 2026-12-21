@@ -1,5 +1,5 @@
 {% set name = "soxr" %}
-{% set version = "1.1.0" %}
+{% set version = "1.2.0" %}
 {% set abi3_min = "3.12" %}
 
 package:
@@ -8,13 +8,13 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/soxr-{{ version }}.tar.gz
-  sha256: 9f228ae21c78fa9359ca98d8a5e8e91f30639e438e574133dace62c5b5309e44
+  sha256: e48aa895fe907029c83b0c3b3e711514d99fc70caf5cb30e85f932b797fefeef
 
 build:
   python_version_independent: true       # [py == 312]
   skip: true                             # [py > 312 and not python.endswith("t")]
   script: {{ PYTHON }} -m pip install . -vv -C cmake.define.USE_SYSTEM_LIBSOXR=ON
-  number: 1
+  number: 0
 
 requirements:
   build:
@@ -26,8 +26,8 @@ requirements:
     - {{ compiler('cxx') }}
     - {{ stdlib("c") }}
   host:
-    - nanobind >=2.0.0
-    - scikit-build-core >=0.9.0
+    - nanobind >=2.0.0,<4
+    - scikit-build-core >=0.11,<2
     - pip
     - python
     - python-abi3                        # [py == 312]
