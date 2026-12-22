@@ -13,7 +13,7 @@ source:
 build:
   python_version_independent: true       # [py == 312]
   skip: true                             # [py > 312 and not python.endswith("t")]
-  script: {{ PYTHON }} -m pip install . -vv -C cmake.define.USE_SYSTEM_LIBSOXR=ON
+  script: {{ PYTHON }} -m pip install . -vv -C cmake.define.USE_SYSTEM_LIBSOXR=ON -C cmake.define.CMAKE_POLICY_DEFAULT_CMP0190=NEW
   number: 0
 
 requirements:
